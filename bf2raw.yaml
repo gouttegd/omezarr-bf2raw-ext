@@ -1,0 +1,84 @@
+id: https://ome.incenp.org/bioformats2raw/v1
+name: Bioformats2Raw
+description:
+  OME-Zarr extension providing explicit metadata for the transitional
+  Bioformats2Raw layout.
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  bf2raw: https://ome.incenp.org/bioformats2raw/v1#
+
+imports:
+  - linkml:types
+
+classes:
+  Bf2RawTrait:
+    description: Base class for the traits defined in this extension.
+    notes:
+      - At some point, the OME-Zarr specification will need to provide schemas
+        with adequate definitions that we can reuse. Here, it should provide us
+        with a OMEZarrTrait that all traits (regardless of where they are
+        defined) could inherit from. But for now, we have to work on a blank
+        slate, so we define our own base class.
+    abstract: true
+    attributes:
+      type:
+        description: The type of the trait.
+        range: uri
+        designates_type: true
+
+  Bf2RawMetadataStore:
+    class_uri: bf2raw:metadata_store
+    description: A trait that explicitly provides the location of one or more
+      OME XML metadata files.
+
+      This trait MUST be carried by the OME-Zarr envelope object.
+    is_a: Bf2RawTrait
+    attributes:
+      xml_files:
+        description:
+          The OME XML file(s) carrying the metadata for the images contained in
+          the present OME-Zarr document.
+        range: Bf2RawXmlFile
+        multivalued: true
+        inlined: true
+        inlined_as_list: false
+
+  Bf2RawXmlFile:
+    description: A referenceable pointer to a OME XML Metadata file.
+    attributes:
+      id:
+        description: Unique identifier for this OME XML Metadata file.
+        range: string
+        identifier: true
+      path:
+        description:
+          The location of the OME XML Metadata file, relatively to the document
+          that is carrying the Bf2RawMetadataStore trait.
+        range: string
+        required: true
+
+  Bf2RawMetadataLink:
+    class_uri: bf2raw:metadata_link
+    description: A trait that provides an explicit link between an OME-Zarr
+      multiscale node and an Image ID from a OME-XML metadata file.
+
+      This trait SHOULD be carried by a multiscale node or any kind of node that
+      represents an image.
+    is_a: Bf2RawTrait
+    attributes:
+      metadata_file:
+        description:
+          A reference to a Bf2RawXmlFile object. The referenced object MUST
+          exist in the Bf2RawMetadataStore trait carried by the OME-Zarr
+          envelope of the same OME-Zarr document.
+        range: Bf2RawXmlFile
+        inlined: false
+        required: true
+      image_id:
+        description:
+          The ID of the Image element (as it appears in the OME-XML metadata
+          file) that corresponds to the multiscale node that is carrying this
+          trait.
+        range: string
+        required: true

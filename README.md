@@ -40,13 +40,40 @@ hardcoded knowledge about the `OME/METADATA.ome.xml` path), and (2) what is the
 ID of the corresponding `Image` element in that OME-XML file (instead of having
 to rely on the order of both `Image` elements and Zarr groups).
 
-## Extension ID
+## Extension metadata
+
+**Extension ID**
 
 The extension currently has the ID `https://ome.incenp.org/bioformats2raw/v1`.
 
 > Of note, that ID may change in the future. It has been minted in my own
 > namespace (`incenp.org`), but we _may_ want to use a namespace that is more
 > closely related to OME-Zarr.
+
+**Human-readable name**
+
+Bioformats2Raw
+
+**Human-readable description**
+
+Explicit metadata for the transitional Bioformats2Raw layout.
+
+**Versioning**
+
+Current version is `1.0`. No breaking changes are ever expected in any future
+`1.x` version.
+
+**Homepage**
+
+`https://incenp.org/dvlpt/ome/omezarr-bf2raw/`
+
+**Schemas**
+
+LinkML: `https://incenp.org/dvlpt/ome/omezarr-bf2raw/bf2raw.yaml`
+
+**Important?**
+
+No.
 
 ## Custom types
 
@@ -110,11 +137,11 @@ in group `1`), with the explicit metadata added by the proposed extension:
           "version": "1.0",
           "name": "Bioformats2Raw",
           "description": "Explicit metadata for the transitional Bioformats2Raw layout.",
-          "homepage": "https://github.com/gouttegd/omezarr-bf2raw-ext/",
+          "homepage": "https://incenp.org/dvlpt/ome/omezarr-bf2raw/",
           "schemas": [
             {
               "type": "LinkML",
-              "url": "https://gitub.com/gouttegd/omezarr-bf2raw-ext/blob/main/bf2raw.yaml",
+              "url": "https://incenp.org/dvlpt/ome/omezarr-bf2raw/bf2raw.yaml",
             },
           ],
         },
